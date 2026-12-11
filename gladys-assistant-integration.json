@@ -3,177 +3,328 @@
   "type": "device",
   "name": "Tech Controllers",
   "description": {
-    "en": "TECH Sterowniki heating controllers: zones, setpoints, temperatures, valves, mode",
-    "fr": "Intégration Tech Controllers pour Gladys Assistant.",
-    "de": "Tech Controllers-Integration für Gladys Assistant.",
-    "es": "Integración de Tech Controllers para Gladys Assistant."
+    "en": "TECH Sterowniki heating: zones, setpoints, temperatures, valves, mode",
+    "fr": "Chauffage TECH Sterowniki : zones, consignes, températures, vannes, mode",
+    "de": "TECH-Heizung: Zonen, Solltemperaturen, Temperaturen, Ventile, Modus",
+    "es": "Calefacción TECH: zonas, consignas, temperaturas, válvulas y modo"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-tech-controllers:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-tech-controllers/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the account you use in the eModul / Tech mobile app (emodul.eu). The controllers are reached through the Tech cloud: there is no local API.",
+        "fr": "Connectez-vous avec le compte de l'application mobile eModul / Tech (emodul.eu). Les régulateurs passent par le cloud Tech : il n'existe pas d'API locale.",
+        "de": "Melden Sie sich mit dem Konto der eModul-/Tech-App an (emodul.eu). Die Regler werden über die Tech-Cloud erreicht: Es gibt keine lokale API.",
+        "es": "Inicie sesión con la cuenta de la app eModul / Tech (emodul.eu). Los reguladores se alcanzan por la nube Tech: no hay API local."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://emodul.eu",
+          "label": {
+            "en": "emodul.eu portal",
+            "fr": "Portail emodul.eu",
+            "de": "emodul.eu-Portal",
+            "es": "Portal emodul.eu"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Username",
+        "fr": "Identifiant",
+        "de": "Benutzername",
+        "es": "Usuario"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Your emodul.eu login.",
+        "fr": "Votre identifiant emodul.eu.",
+        "de": "Ihr emodul.eu-Login.",
+        "es": "Su usuario de emodul.eu."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Tech cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud Tech, en secondes (une minute minimum).",
+        "de": "Wie oft die Tech-Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube Tech, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 120,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "heating_changed",
+      "label": {
+        "en": "Valve opened or closed",
+        "fr": "Vanne ouverte ou fermée",
+        "de": "Ventil geöffnet oder geschlossen",
+        "es": "Válvula abierta o cerrada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A zone starts or stops heating.",
+        "fr": "Une zone commence ou cesse de chauffer.",
+        "de": "Eine Zone beginnt oder beendet das Heizen.",
+        "es": "Una zona empieza o deja de calentar."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Zone",
+            "fr": "Zone",
+            "de": "Zone",
+            "es": "Zona"
+          },
+          "required": false
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "heating",
+              "label": {
+                "en": "Heating",
+                "fr": "Chauffe",
+                "de": "Heizt",
+                "es": "Calentando"
+              }
+            },
+            {
+              "value": "idle",
+              "label": {
+                "en": "Idle",
+                "fr": "Repos",
+                "de": "Ruhe",
+                "es": "Reposo"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "zone",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Zone name",
+            "fr": "Nom de la zone",
+            "de": "Zonenname",
+            "es": "Nombre de la zona"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature",
+            "fr": "Température",
+            "de": "Temperatur",
+            "es": "Temperatura"
+          }
+        },
+        {
+          "key": "target_temperature",
+          "type": "number",
+          "label": {
+            "en": "Target temperature",
+            "fr": "Température de consigne",
+            "de": "Solltemperatur",
+            "es": "Temperatura objetivo"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_zone_temperature",
+      "label": {
+        "en": "Set a zone setpoint",
+        "fr": "Régler la consigne d'une zone",
+        "de": "Solltemperatur einer Zone setzen",
+        "es": "Fijar la consigna de una zona"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Hold a constant target temperature in a zone.",
+        "fr": "Maintient une température de consigne constante dans une zone.",
+        "de": "Hält eine konstante Solltemperatur in einer Zone.",
+        "es": "Mantiene una temperatura objetivo constante en una zona."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Zone",
+            "fr": "Zone",
+            "de": "Zone",
+            "es": "Zona"
+          },
           "required": true
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          },
+          "required": true,
+          "default": 21,
+          "min": 5,
+          "max": 35
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "applied",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Applied",
+            "fr": "Appliquée",
+            "de": "Angewendet",
+            "es": "Aplicada"
+          }
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Target temperature",
+            "fr": "Température de consigne",
+            "de": "Solltemperatur",
+            "es": "Temperatura objetivo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_zones",
+      "label": {
+        "en": "Refresh the zones",
+        "fr": "Actualiser les zones",
+        "de": "Zonen aktualisieren",
+        "es": "Actualizar las zonas"
+      },
+      "description": {
+        "en": "Read the Tech cloud now.",
+        "fr": "Lit le cloud Tech immédiatement.",
+        "de": "Liest die Tech-Cloud sofort.",
+        "es": "Lee la nube Tech ahora mismo."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "zones",
+          "type": "number",
+          "label": {
+            "en": "Zones found",
+            "fr": "Zones trouvées",
+            "de": "Gefundene Zonen",
+            "es": "Zonas encontradas"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "zones_overview",
+      "label": {
+        "en": "Heating zones",
+        "fr": "Zones de chauffage",
+        "de": "Heizzonen",
+        "es": "Zonas de calefacción"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Temperature and valve state of each zone.",
+        "fr": "Température et état de la vanne de chaque zone.",
+        "de": "Temperatur und Ventilzustand jeder Zone.",
+        "es": "Temperatura y estado de la válvula de cada zona."
+      },
+      "icon": "thermometer",
+      "action_timeout_seconds": 30
     }
   ]
 }

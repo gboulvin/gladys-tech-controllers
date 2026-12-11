@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Tech Controllers integration, created from the Gladys JavaScript template.
+- One device per heating zone read from the TECH Sterowniki cloud (emodul.eu): temperature, target temperature (settable), valve state, mode and humidity.
+- Scene trigger "Valve opened or closed", scene actions "Set a zone setpoint" and "Refresh the zones", and the "Heating zones" dashboard widget.
+- "Test the connection" button, and descriptions and texts in English, French, German and Spanish.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1, unchanged).
+
+### Removed
+
+- The demo devices, weather provider, scene trigger, action and widget of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-tech-controllers/commits/main
